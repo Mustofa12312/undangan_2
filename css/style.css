@@ -1,0 +1,58 @@
+/* Custom Animations */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+/* Scroll Snap for mobile experience if needed */
+#main-content {
+    scroll-behavior: smooth;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Custom AOS Refinements */
+[data-aos] {
+    pointer-events: none;
+}
+.aos-animate {
+    pointer-events: auto;
+}
+
+/* Floral decoration animations */
+.float-element {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Layout for 9:16 mobile optimization */
+@media (min-width: 480px) {
+    #body {
+        max-width: 480px;
+        margin: 0 auto;
+        box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        border-left: 1px solid #ddd;
+        border-right: 1px solid #ddd;
+    }
+}
