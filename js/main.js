@@ -108,4 +108,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         isPlaying = !isPlaying;
     });
+
+    // 7. Initialize Swiper for Gallery
+    const swiper = new Swiper('.gallery-slider', {
+        effect: 'cards',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+    });
+
+    // 8. Falling Petals Effect
+    const createPetal = () => {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        
+        // Random horizontal position, duration, and size
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4s to 7s
+        
+        const size = Math.random() * 15 + 10; // 10px to 25px
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+        
+        document.body.appendChild(petal);
+        
+        // Remove after animation completes
+        setTimeout(() => {
+            petal.remove();
+        }, 7000);
+    };
+
+    // Start generating petals after open
+    let petalInterval;
+    btnOpen.addEventListener('click', () => {
+        setTimeout(() => {
+            petalInterval = setInterval(createPetal, 400); // 1 petal every 400ms
+        }, 1000); // Wait for the opening screen to transition up
+    });
 });
